@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12070d">
+<title>Solo para Dayely ♥</title>
+<style>
+:root{--bg:#12070d;--panel:#24101a;--wine:#65162f;--red:#b83353;--rose:#f0b8c5;--gold:#d9b47d;--text:#f8e9ec;--muted:#c9aab3}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif;color:var(--text)}
+body{background:radial-gradient(ellipse at 15% 10%,#64152b55,transparent 40%),linear-gradient(135deg,#10070b,#210b15 65%,#0c0609);min-height:100vh}
+button,input{font:inherit}.hidden{display:none!important}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}.petal{position:absolute;top:-30px;color:#d94e6b;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(35px,110vh) rotate(400deg);opacity:0}}
+.center{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(430px,100%);padding:38px 28px;text-align:center;background:#1c0b13eF;border:1px solid #713044;border-radius:24px;box-shadow:0 22px 70px #0009}
+.rose{font-size:65px;margin:8px}.eyebrow,.kicker{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(36px,8vw,58px);font-weight:normal;margin:14px 0;color:#f8e7e8}h1 em{color:var(--rose)}
+.login-card p{color:var(--muted);line-height:1.7}
+input{width:100%;padding:14px 16px;margin:12px 0 8px;border-radius:12px;border:1px solid #754052;background:#12080e;color:white;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{border:1px solid var(--gold);border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#8c203b,#4b1023);color:white;cursor:pointer;font:11px Arial,sans-serif;letter-spacing:1.2px;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.login-card .btn{width:100%;margin-top:12px}.error{color:#ff9eae!important;min-height:20px;font:12px Arial}
+#site{min-height:100vh}.top{position:sticky;top:0;z-index:6;background:#13080eeF;border-bottom:1px solid #512437;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;backdrop-filter:blur(10px)}
+.brand{font-size:17px;color:var(--rose)}.nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{background:transparent;border:1px solid #673044;color:#e9cbd2;border-radius:999px;padding:8px 12px;font:10px Arial;cursor:pointer}
+.nav button.active,.nav button:hover{background:#681a34;border-color:#c06b82}
+.page{display:none;min-height:calc(100vh - 62px);padding:55px 20px 75px;animation:fade .35s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{width:min(900px,100%);margin:auto}.hero{text-align:center;display:grid;place-items:center;min-height:calc(100vh - 170px)}
+.hero .rose{font-size:85px}.hero h1{font-size:clamp(48px,9vw,86px)}.hero p{max-width:600px;color:#ddc1c9;line-height:1.9;margin:10px auto 25px}
+.title{text-align:center;font-size:clamp(32px,6vw,48px);font-weight:normal;margin:12px 0}.intro{text-align:center;color:var(--muted);line-height:1.8;max-width:650px;margin:0 auto 35px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.memory-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:12px;background:linear-gradient(160deg,#28101a,#1b0a12);color:var(--text);border:1px solid #713044;border-radius:18px;box-shadow:0 14px 34px #0007;transition:.2s}
+.memory-card:hover{transform:translateY(-5px);border-color:#a95b70}
+.memory-card .photo-frame{height:auto;aspect-ratio:3/4;flex:none;padding:0;border-radius:11px}
+.memory-card .photo-frame img{object-fit:contain}
+.memory-card .photo-placeholder{padding:14px}
+.memory-title{margin:17px 8px 8px;color:#f3cad3;font-size:20px;font-weight:normal;line-height:1.4;text-align:center}
+.memory-copy{margin:16px 8px 8px;color:#ead6da;font-size:15px;line-height:1.75;text-align:left}
+.polaroid{background:#f2e3e4;color:#35121d;padding:12px 12px 18px;box-shadow:0 12px 32px #0008;transform:rotate(var(--r));transition:.2s}
+.polaroid:hover{transform:rotate(0) translateY(-6px)}.art{height:220px;display:grid;place-items:center;font-size:65px;background:linear-gradient(145deg,#170a10,#81233f,#d18b9a)}
+.polaroid:nth-child(2) .art{background:linear-gradient(145deg,#35101d,#a54b60,#e5b6a7)}.polaroid:nth-child(3) .art{background:linear-gradient(145deg,#170a10,#4b182c,#9b4359)}
+.polaroid p{text-align:center;margin:14px 4px 0}
+.photos .polaroid p{text-align:left;line-height:1.7;margin:15px 8px 0;font-size:15px}
+.photos{display:flex;flex-direction:column;align-items:center;gap:22px}
+.photos .polaroid{width:min(640px,100%);padding:14px 18px 20px;border-radius:18px;transform:none}
+.photos .photo-frame{height:auto;aspect-ratio:auto;display:block;padding:0;background:transparent;line-height:normal}
+.photos .photo-frame img{width:100%;height:auto;object-fit:contain}
+.photo-frame{height:250px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#170a10,#81233f,#d18b9a);color:#f8e9ec;text-align:center;padding:16px;font:12px Arial,sans-serif;line-height:1.6;white-space:pre-line}
+.photo-frame img{display:none;width:100%;height:100%;object-fit:cover}
+.photo-frame.loaded img{display:block}.photo-frame.loaded .photo-placeholder{display:none}
+.letters{display:flex;justify-content:center}
+.letter{width:min(760px,100%);background:linear-gradient(160deg,#28101a,#1b0a12);border:1px solid #713044;border-radius:18px;padding:28px 30px;text-align:center;box-shadow:0 16px 42px #0005}
+.letter h3{font-weight:normal;font-size:24px;color:var(--rose);margin:4px 0 16px}
+.letter button{margin:8px;background:transparent;border:1px solid #a95b70;color:#f3cbd3;border-radius:999px;padding:10px 18px;cursor:pointer;font:10px Arial;letter-spacing:1px}
+.message{display:none;text-align:left;color:#e4cbd0;line-height:1.9;border-top:1px solid #673044;padding-top:18px;margin-top:14px;font-size:16px}.letter.open .message{display:block}
+.music-error{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;width:min(520px,calc(100% - 32px));margin:0;padding:13px 18px;border:1px solid #a95b70;border-radius:12px;background:#1c0b13f2;color:#f8e9ec;text-align:center;font:12px Arial,sans-serif;line-height:1.5}
+.giftarea{text-align:center;padding:35px 15px;background:radial-gradient(ellipse,#64152b55,transparent 70%)}
+.gift{font-size:100px;cursor:pointer;display:inline-block;transition:.2s}.gift:hover{transform:scale(1.1) rotate(-7deg)}
+.final{display:none;max-width:600px;margin:20px auto;color:#f0cbd2;font-size:22px;line-height:1.8;white-space:pre-line}.final.show{display:block}
+.page-actions{display:flex;justify-content:center;gap:12px;margin-top:35px;flex-wrap:wrap}
+.note{font:11px Arial;color:#aa8993;text-align:center;margin-top:15px}
+@media(max-width:700px){.top{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.gallery,.letters,.photos{grid-template-columns:1fr}.polaroid,.memory-card{max-width:430px;width:100%;margin:auto}.art{height:200px}.photo-frame{height:300px}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+
+<section id="login" class="center">
+  <div class="login-card">
+    <div class="eyebrow">Un pequeño secreto para ti</div>
+    <div class="rose">🥀</div>
+    <h1>Hola, <em>Dayely</em></h1>
+    <p>Esta página es solo para mi terroncito.<br>Ingresa la contraseña para descubrir tu sorpresa. ♥</p>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="Escribe la contraseña" autocomplete="off" required>
+      <button class="btn" type="submit">ABRIR MI REGALO ♥</button>
+    </form>
+    <p class="error" id="error"></p>
+    <div class="note">Hecho con cariño para ti botcita</div>
+  </div>
+</section>
+
+<div id="site" class="hidden">
+  <header class="top">
+    <div class="brand">♥ Dayely & su terroncito</div>
+    <nav class="nav">
+      <button class="active" data-page="inicio">Portada</button>
+      <button data-page="recuerdos">Recuerdos</button>
+      <button data-page="cartas">Cartitas</button>
+      <button data-page="fotos">Fotos</button>
+      <button data-page="sorpresa">Sorpresa</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="inicio">
+      <div class="wrap hero">
+        <div>
+          <div class="kicker">Una historia escrita con cariño</div>
+          <div class="rose">🥀</div>
+          <h1>Dayely,<br><em>mi terroncito</em></h1>
+          <p>«Entre tantas personas en este mundo, qué bonito es coincidir contigo. Esta pequeña página es para ti, con todo mi cariño».</p>
+          <button class="btn" onclick="go('recuerdos')">COMENZAR NUESTRA HISTORIA ♥</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="recuerdos">
+      <div class="wrap">
+        <div class="kicker" id="memoriesKicker" style="text-align:center"></div>
+        <h2 class="title" id="memoriesTitle"></h2>
+        <div class="gallery" id="memoriesGallery"></div>
+        <div class="page-actions"><button class="btn" onclick="go('cartas')">SIGUIENTE: CARTITAS →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="cartas">
+      <div class="wrap">
+        <div class="kicker" style="text-align:center">Palabras que salen del corazón</div>
+        <h2 class="title">Una carta para ti</h2>
+        <p class="intro">Abre esta carta cuando quieras, mi Dayely.</p>
+        <div class="letters" id="letters"></div>
+        <div class="page-actions"><button class="btn" onclick="go('fotos')">SIGUIENTE: FOTOS →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="fotos">
+      <div class="wrap">
+        <div class="kicker" style="text-align:center">Momentos que quiero guardar contigo</div>
+        <h2 class="title">Cositas loquitas de ti</h2>
+        <div class="photos" id="photos"></div>
+        <div class="page-actions"><button class="btn" onclick="go('sorpresa')">SIGUIENTE: SORPRESA →</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="sorpresa">
+      <div class="wrap">
+        <div class="kicker" style="text-align:center">Una última cosita</div>
+        <h2 class="title">Hay algo para ti…</h2>
+        <div class="giftarea">
+          <p class="intro">Toca el regalo, mi terroncito.</p>
+          <div class="gift" id="gift" role="button" tabindex="0" aria-label="Abrir regalo">🎁</div>
+          <div class="final" id="final"></div>
+        </div>
+        <div class="page-actions"><button class="btn" onclick="go('inicio')">VOLVER A LA PORTADA ↶</button></div>
+      </div>
+    </section>
+  </main>
+  <p class="music-error hidden" id="musicError" role="alert"></p>
+</div>
+<audio id="song" preload="none" aria-hidden="true" tabindex="-1">
+  <source src="assets/true-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Personaliza aquí los textos e imágenes de cada sección.
+const PASSWORD = "terroncito";
+// Cambia el título, imágenes, encabezados y textos de los lugares.
+const MEMORIES = {
+  kicker: "Sueños que quiero compartir contigo",
+  title: "Lugares a los que quisiera ir contigo",
+  items: [
+    {
+      src: "assets/Casadejulieta.webp",
+      alt: "Casa de Julieta en Verona, Italia",
+      caption: "Casa de Julieta (Verona, Italia)",
+      content: "Quiero ir contigo a la Casa de Julieta porque es parte de la tradición literaria de Romeo y Julieta y del intercambio de cartas sobre el amor. Sé que no soy muy de eso, pero quiero serlo por ti porque quiero verte feliz, y me encantaría vivir ese recuerdo a tu lado."
+    },
+    {
+      src: "assets/Puentedelasartes.webp",
+      alt: "Puente de las Artes en París, Francia",
+      caption: "Puente de las Artes (París, Francia)",
+      content: "Quiero ir contigo al Puente de las Artes porque es un símbolo de promesas. Cuando estemos juntos en París, quiero hacerte recordar que todo lo que te prometí lo cumplí, porque me muero de amor por ti, Daye. Sabes que representa los vínculos y nuestro vínculo, y cómo el tiempo solo lo hace más fuerte."
+    },
+    {
+      src: "assets/Santorini.webp",
+      alt: "Atardecer en Santorini, Grecia",
+      caption: "Santorini (Grecia)",
+      content: "Quiero ir contigo a Santorini porque sus miradores al atardecer simbolizan celebrar etapas y desconectar del mundo. Sé que, al lugar que vayamos, siempre será mi hogar porque tú eres mi hogar, y no hay nadie más con quien quiera compartir esa vista que contigo."
+    }
+  ]
+};
+const LETTERS = [
+  { title: "Para mi loquita", content: "Bueno mi amor, mira qué tan rápido pasó el tiempo. Ya estamos en Navidad y quizás algunos pensaron que no llegaríamos, pero acá estamos. Quería pasar esta Navidad contigo, hacer cositas juntos: las casitas de Navidad, armar el árbol, los regalos, cocinar juntos... pero sé que esta es solo una de las muchas Navidades que vamos a pasar como pareja. Ya quiero que llegue el día de pasarla juntos, poder estar tranquilos y, quizás en un futuro no tan lejano, con nuestros hijos, nuestra propia familia y en nuestra casa con todo lo que soñamos. Te amo, Dayely, en serio tenlo siempre en cuenta." }
+];
+const PHOTOS = [
+  { src: "assets/foto1.png", alt: "Captura de una conversación cariñosa", caption: "Fue la primera vez que me dijiste algo relacionado al sexo, alskdja. Fue raro, pero sé que contigo todo es hermoso." },
+  { src: "assets/foto2.png", alt: "Captura de una conversación sobre nuestra relación", caption: "Una de nuestras peleas, cuando te ponías toda loquita y eras súper creída, BOT. Pero ya cambiaste. Gracias, en serio, mi amor, por todo lo que haces para que siempre estemos juntos." },
+  { src: "assets/foto3.png", alt: "Captura de una conversación sobre una fiesta", caption: "Cuando salí de fiesta y te pusiste toda loquita y no sé cómo conseguiste el IG de una flaca que estuvo en la fiesta. Me diste miedo, pero así me encantas, toda loca." }
+];
+const GIFT_MESSAGE = "Mi amor, quiero que pases una Navidad hermosa. Sé que no pudimos estar juntitos, pero siempre estás presente en mi corazón. Quiero que sepas que me puedes pedir lo que desees; yo doy todo por ti, mi vida.\nPuedes pedirme lo que tú quieras, pero tienes que estar a mi lado; es la única condición. TE AMO, MARICIELO.";
+const song = document.getElementById("song");
+
+document.getElementById("memoriesKicker").textContent=MEMORIES.kicker;
+document.getElementById("memoriesTitle").textContent=MEMORIES.title;
+const memoriesGallery=document.getElementById("memoriesGallery");
+MEMORIES.items.forEach(item=>memoriesGallery.appendChild(createPhotoCard(item)));
+const petals = document.getElementById("petals");
+for(let i=0;i<25;i++){
+  const p=document.createElement("span");
+  p.className="petal";p.textContent=["♥","✿","❀"][Math.floor(Math.random()*3)];
+  p.style.left=Math.random()*100+"%";
+  p.style.fontSize=(10+Math.random()*15)+"px";
+  p.style.animationDuration=(9+Math.random()*12)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";
+  petals.appendChild(p);
+}
+const lettersContainer=document.getElementById("letters");
+LETTERS.forEach(letter=>{
+  const card=document.createElement("article");
+  card.className="letter";
+  const title=document.createElement("h3");
+  title.textContent=letter.title;
+  const button=document.createElement("button");
+  button.textContent="ABRIR CARTA";
+  button.addEventListener("click",()=>toggleLetter(button));
+  const message=document.createElement("div");
+  message.className="message";
+  message.textContent=letter.content;
+  card.append(title,button,message);
+  lettersContainer.appendChild(card);
+});
+const photosContainer=document.getElementById("photos");
+PHOTOS.forEach(photo=>photosContainer.appendChild(createPhotoCard(photo)));
+document.getElementById("final").textContent=GIFT_MESSAGE;
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const entered=document.getElementById("password").value;
+  if(entered===PASSWORD){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("site").classList.remove("hidden");
+    document.getElementById("error").textContent="";
+    const playbackTimeout=setTimeout(()=>{
+      if(song.error||song.networkState===HTMLMediaElement.NETWORK_NO_SOURCE)showMusicError();
+    },1500);
+    song.addEventListener("playing",()=>clearTimeout(playbackTimeout),{once:true});
+    song.play().catch(()=>{
+      clearTimeout(playbackTimeout);
+      showMusicError();
+    });
+  }else{
+    document.getElementById("error").textContent="Esa no es la contraseña, mi terroncito. Inténtalo otra vez.";
+  }
+});
+function createPhotoCard(photo){
+  const card=document.createElement("article");
+  const isMemory=Boolean(photo.content);
+  card.className=isMemory?"memory-card":"polaroid";
+  if(photo.rotation)card.style.setProperty("--r",photo.rotation);
+  const frame=document.createElement("div");
+  frame.className="photo-frame";
+  const placeholder=document.createElement("span");
+  placeholder.className="photo-placeholder";
+  placeholder.textContent="Añade tu foto aquí:\n"+photo.src;
+  const image=document.createElement("img");
+  image.src=photo.src;
+  image.alt=photo.alt;
+  image.addEventListener("load",()=>frame.classList.add("loaded"));
+  frame.append(placeholder,image);
+  card.appendChild(frame);
+  if(photo.caption){
+    const caption=document.createElement(isMemory?"h3":"p");
+    if(isMemory)caption.className="memory-title";
+    caption.textContent=photo.caption;
+    card.appendChild(caption);
+  }
+  if(isMemory){
+    const content=document.createElement("p");
+    content.className="memory-copy";
+    content.textContent=photo.content;
+    card.appendChild(content);
+  }
+  return card;
+}
+function go(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function toggleLetter(button){
+  const card=button.closest(".letter");card.classList.toggle("open");
+  button.textContent=card.classList.contains("open")?"CERRAR CARTA":"ABRIR CARTA";
+}
+function showMusicError(){
+  const musicError=document.getElementById("musicError");
+  musicError.textContent="No se pudo reproducir la canción. Verifica que exista assets/true-love.mp3 y que el navegador permita el audio.";
+  musicError.classList.remove("hidden");
+}
+song.addEventListener("error",showMusicError);
+function openGift(){
+  document.getElementById("gift").textContent="💝";
+  document.getElementById("final").classList.add("show");
+}
+document.getElementById("gift").addEventListener("click",openGift);
+document.getElementById("gift").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift();}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Coloca aquí el archivo de audio de la canción que tengas derecho a usar.
+Renómbralo exactamente: true-love.mp3
+La ruta final debe ser: assets/true-love.mp3
+
+El reproductor no reproduce música automáticamente; Dayely tendrá que pulsar Play.
+Si no agregas el MP3, podrá abrir el enlace de YouTube desde la página.
